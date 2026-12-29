@@ -33,6 +33,12 @@ export default function Home() {
           >
             Open player
           </Link>
+          <Link
+            href="/ssai"
+            className="inline-flex rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium"
+          >
+            Open SSAI demo
+          </Link>
         </div>
       </section>
     </main>

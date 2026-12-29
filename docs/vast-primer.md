@@ -88,3 +88,27 @@ The player test bench records these ad lifecycle events:
 
 A healthy pre-roll usually logs loaded → impression → start → quartiles →
 complete. An empty or broken tag often stops at **AD_ERROR**.
+
+## SSAI vs client-side insertion
+
+**Client-side ad insertion (CSAI)** is what the player test bench does. The app
+plays the content stream, pauses at a break, calls an ad tag, plays the
+commercial in the player, then resumes content. The TV app owns timing,
+tracking, and error handling. If the ad call is slow, the viewer sees a stall
+or a skipped break.
+
+**Server-side ad insertion (SSAI)** stitches ad segments into the content
+playlist on the server. The player receives one HLS media playlist. Content
+segments and ad segments sit in the same list, usually separated by
+`#EXT-X-DISCONTINUITY` because the encoder timestamps restart. The player does
+not make a separate ad call at the break.
+
+HLS can only cut on segment boundaries. A break requested at 10 seconds in a
+playlist of 6-second segments snaps to 6 or 12. `#EXT-X-TARGETDURATION` must be
+at least as large as the longest segment, including ad segments. The stitched
+ad duration should match the ad playlist, or playback and reporting drift.
+
+SSAI is common on CTV because many TV players handle one continuous stream more
+reliably than a CSAI ad SDK. The tradeoff is that tracking and skip controls
+move to the server or to playlist metadata, and a bad stitch can break the
+whole stream.

@@ -14,6 +14,9 @@ export function SiteHeader() {
           <Link href="/player" className="hover:text-zinc-950">
             Player
           </Link>
+          <Link href="/ssai" className="hover:text-zinc-950">
+            SSAI
+          </Link>
         </nav>
       </div>
     </header>

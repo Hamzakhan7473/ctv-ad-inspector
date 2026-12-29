@@ -6,6 +6,10 @@ import { insertAdEvents } from "./events/store.js";
 import { inspectAdTag } from "./inspect/inspect.js";
 import { inspectRequestSchema } from "./inspect/schema.js";
 import type { FetchLike } from "./inspect/types.js";
+import { loadSsaiSamples } from "./ssai/samples.js";
+import { stitchRequestSchema, validateRequestSchema } from "./ssai/schema.js";
+import { stitchPlaylists } from "./ssai/stitch.js";
+import { validateStitchedPlaylist } from "./ssai/validate.js";
 
 export type AppOptions = {
   fetchImpl?: FetchLike;
@@ -62,6 +66,48 @@ export function createApp(options: AppOptions = {}) {
 
     const inserted = await insertAdEvents(db, parsed.data.events);
     res.status(201).json({ inserted });
+  });
+
+  app.get("/ssai/samples", (_req, res) => {
+    res.json(loadSsaiSamples());
+  });
+
+  app.post("/ssai/stitch", (req, res) => {
+    const parsed = stitchRequestSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        error: "Invalid stitch request",
+        details: parsed.error.issues.map((issue) => issue.message),
+      });
+      return;
+    }
+
+    try {
+      res.json(stitchPlaylists(parsed.data));
+    } catch (error) {
+      res.status(400).json({
+        error: error instanceof Error ? error.message : "Could not stitch playlists",
+      });
+    }
+  });
+
+  app.post("/ssai/validate", (req, res) => {
+    const parsed = validateRequestSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        error: "Invalid validate request",
+        details: parsed.error.issues.map((issue) => issue.message),
+      });
+      return;
+    }
+
+    try {
+      res.json(validateStitchedPlaylist(parsed.data));
+    } catch (error) {
+      res.status(400).json({
+        error: error instanceof Error ? error.message : "Could not validate playlist",
+      });
+    }
   });
 
   return app;

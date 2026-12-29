@@ -56,9 +56,11 @@ Then open:
 - Inspector UI: http://localhost:3000/inspect
 - Player test bench: http://localhost:3000/player
 - Event ingest: `POST http://localhost:4000/events`
+- SSAI demo: http://localhost:3000/ssai
+- SSAI stitch: `POST http://localhost:4000/ssai/stitch`
 
-See [docs/vast-primer.md](docs/vast-primer.md) for VAST, VMAP, wrappers, and
-error codes.
+See [docs/vast-primer.md](docs/vast-primer.md) for VAST, VMAP, wrappers, SSAI,
+and error codes.
 
 Useful commands:
 
