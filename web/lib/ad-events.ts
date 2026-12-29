@@ -41,7 +41,3 @@ const IMA_EVENT_MAP: Record<string, TrackedAdEvent> = {
 export function mapSdkEventType(sdkType: string): TrackedAdEvent | null {
   return IMA_EVENT_MAP[sdkType] ?? null;
 }
-
-export function isTrackedAdEvent(value: string): value is TrackedAdEvent {
-  return (TRACKED_AD_EVENTS as readonly string[]).includes(value);
-}
