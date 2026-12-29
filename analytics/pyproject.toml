@@ -1,0 +1,35 @@
+[project]
+name = "ctv-analytics"
+version = "0.1.0"
+description = "Delivery analytics for the ctv-ad-inspector portfolio project"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+  "jupyter>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.8",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

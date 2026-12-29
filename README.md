@@ -1,0 +1,78 @@
+# ctv-ad-inspector
+
+Troubleshooting and analytics toolkit for video ads on CTV/OTT streaming.
+
+This portfolio project shows how a Technical Solutions Engineer inspects ad
+tags, explains failures in plain English, and turns playback events into
+delivery metrics. It uses only public sample tags and synthetic data.
+
+## Problem
+
+Streaming publishers often cannot tell why a video ad failed. The tag may
+redirect through several servers, return empty XML, point at a creative a TV
+cannot play, or skip the tracking pixels that prove an impression happened.
+This toolkit is meant to make that path visible.
+
+## Stack
+
+| Area | Choice |
+| --- | --- |
+| Web | Next.js, TypeScript, Tailwind |
+| API | Node.js, TypeScript, Express |
+| Analytics | Python 3.11, pandas, Jupyter |
+| Database | PostgreSQL 16 (Docker Compose) |
+| XML | fast-xml-parser |
+| Player | Video.js + IMA SDK (later milestone) |
+| Tests | Vitest, pytest |
+| CI | GitHub Actions |
+| Lint | ESLint, Prettier, ruff |
+
+## Repository layout
+
+```
+web/         Next.js UI
+api/         Express API
+analytics/   Python analysis and notebooks
+db/          PostgreSQL init scripts and migrations
+docs/        Playbooks and notes (later milestone)
+```
+
+## Run locally
+
+Requirements: Node.js 22, Python 3.11, Docker.
+
+```bash
+cp .env.example .env
+make install
+make test
+docker compose up --build
+```
+
+Then open:
+
+- Web: http://localhost:3000
+- API health: http://localhost:4000/health
+
+Useful commands:
+
+```bash
+make lint
+make test
+make up
+make down
+```
+
+## Milestones
+
+1. Repo scaffold
+2. VAST/VMAP inspector API
+3. Inspector UI
+4. Player test bench
+5. Simplified SSAI demo
+6. Delivery analytics
+7. Docs and polish
+
+## Data policy
+
+Use only public sample ad tags and clearly labeled synthetic event data.
+Do not load real advertiser data into this project.
