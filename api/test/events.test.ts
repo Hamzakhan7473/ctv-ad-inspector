@@ -1,24 +1,8 @@
 import { createServer } from "node:http";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { newDb } from "pg-mem";
 import { afterEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app.js";
 import type { Queryable } from "../src/db.js";
-import { runMigrations } from "../src/migrate.js";
-
-const migrationsDir = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../../db/migrations",
-);
-
-async function createTestDb(): Promise<Queryable> {
-  const memory = newDb({ noAstCoverageCheck: true });
-  const { Pool } = memory.adapters.createPg();
-  const db = new Pool() as unknown as Queryable;
-  await runMigrations(db, migrationsDir);
-  return db;
-}
+import { createTestDb } from "./memory-db.js";
 
 async function withServer(
   db: Queryable | undefined,

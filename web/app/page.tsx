@@ -39,6 +39,12 @@ export default function Home() {
           >
             Open SSAI demo
           </Link>
+          <Link
+            href="/dashboard"
+            className="inline-flex rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium"
+          >
+            Open dashboard
+          </Link>
         </div>
       </section>
     </main>

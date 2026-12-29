@@ -17,6 +17,9 @@ export function SiteHeader() {
           <Link href="/ssai" className="hover:text-zinc-950">
             SSAI
           </Link>
+          <Link href="/dashboard" className="hover:text-zinc-950">
+            Dashboard
+          </Link>
         </nav>
       </div>
     </header>

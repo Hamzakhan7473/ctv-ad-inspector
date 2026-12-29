@@ -2,7 +2,7 @@ PYTHON ?= python3.11
 VENV := analytics/.venv
 PIP := $(VENV)/bin/pip
 
-.PHONY: help env install lint format test test-api test-web test-analytics migrate up down logs clean
+.PHONY: help env install lint format test test-api test-web test-analytics migrate seed up down logs clean
 
 help:
 	@echo "ctv-ad-inspector"
@@ -13,6 +13,7 @@ help:
 	@echo "  make format           Format all packages"
 	@echo "  make test             Run tests for all packages"
 	@echo "  make migrate          Apply SQL migrations with DATABASE_URL"
+	@echo "  make seed             Load SYNTHETIC delivery events into Postgres"
 	@echo "  make up               Start postgres, api, and web with Docker Compose"
 	@echo "  make down             Stop Docker Compose services"
 	@echo "  make logs             Follow Docker Compose logs"
@@ -54,6 +55,9 @@ test-analytics:
 
 migrate:
 	npm --prefix api run migrate
+
+seed:
+	cd analytics && .venv/bin/python -m ctv_analytics.seed
 
 up: env
 	docker compose up --build

@@ -15,6 +15,10 @@ make migrate
 - `sessions` — one player run, with device type and tag id
 - `ad_events` — ad lifecycle events for that session
 
+`002_delivery_analytics.sql` adds `source` and `latency_ms`, then creates
+views for fill rate, impression rate, quartile funnel, error codes, latency
+percentiles, and daily trends. Seeded rows use `source = SYNTHETIC`.
+
 Connect locally:
 
 ```bash

@@ -15,6 +15,7 @@
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
     "video.js": "^8.24.2",
     "videojs-contrib-ads": "^7.5.2",
     "videojs-ima": "^2.6.0"
