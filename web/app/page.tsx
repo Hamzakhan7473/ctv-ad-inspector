@@ -1,39 +1,8 @@
-const milestones = [
-  {
-    id: "M1",
-    title: "Repo scaffold",
-    detail: "Monorepo, Docker Compose, CI, and local run commands.",
-  },
-  {
-    id: "M2",
-    title: "VAST/VMAP inspector",
-    detail: "Fetch tags, follow wrappers, parse ads, and explain failures.",
-  },
-  {
-    id: "M3",
-    title: "Inspector UI",
-    detail: "Paste a tag, review the wrapper chain, and copy a partner summary.",
-  },
-  {
-    id: "M4",
-    title: "Player test bench",
-    detail: "Play sample ads and record IMA events by device type.",
-  },
-  {
-    id: "M5",
-    title: "SSAI demo",
-    detail: "Stitch ad segments into an HLS playlist and validate the result.",
-  },
-  {
-    id: "M6",
-    title: "Delivery analytics",
-    detail: "Fill rate, quartile funnel, error codes, and latency percentiles.",
-  },
-];
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-6 py-16">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-16">
       <header className="flex flex-col gap-3">
         <p className="text-sm font-medium tracking-wide text-zinc-500 uppercase">
           Portfolio toolkit
@@ -46,28 +15,17 @@ export default function Home() {
       </header>
 
       <section className="rounded-2xl border border-zinc-200 bg-white p-6">
-        <h2 className="text-lg font-semibold">Current status</h2>
+        <h2 className="text-lg font-semibold">Start with a tag</h2>
         <p className="mt-2 leading-7 text-zinc-600">
-          Milestone 1 is in place: the web app, API, analytics package, and PostgreSQL
-          service can be installed, tested, and started together. Inspection, playback,
-          and dashboards arrive in later milestones.
+          The inspector follows wrapper redirects, lists playable media files, and
+          writes a short summary a publisher can act on.
         </p>
-      </section>
-
-      <section className="flex flex-col gap-4">
-        <h2 className="text-lg font-semibold">Build plan</h2>
-        <ol className="flex flex-col gap-3">
-          {milestones.map((milestone) => (
-            <li
-              key={milestone.id}
-              className="rounded-xl border border-zinc-200 bg-white px-4 py-3"
-            >
-              <p className="text-sm font-medium text-zinc-500">{milestone.id}</p>
-              <p className="font-medium">{milestone.title}</p>
-              <p className="text-sm leading-6 text-zinc-600">{milestone.detail}</p>
-            </li>
-          ))}
-        </ol>
+        <Link
+          href="/inspect"
+          className="mt-4 inline-flex rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
+        >
+          Open inspector
+        </Link>
       </section>
     </main>
   );

@@ -53,6 +53,7 @@ Then open:
 - Web: http://localhost:3000
 - API health: http://localhost:4000/health
 - Inspect a tag: `POST http://localhost:4000/inspect`
+- Inspector UI: http://localhost:3000/inspect
 
 See [docs/vast-primer.md](docs/vast-primer.md) for VAST, VMAP, wrappers, and
 error codes.

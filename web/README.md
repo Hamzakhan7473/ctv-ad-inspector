@@ -7,5 +7,5 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The inspector, player bench, and dashboard pages
-are added in later milestones.
+Open http://localhost:3000. The inspector lives at http://localhost:3000/inspect
+and expects the API on http://localhost:4000.
