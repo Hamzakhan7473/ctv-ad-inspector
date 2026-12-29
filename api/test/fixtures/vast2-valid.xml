@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="2.0">
+  <Ad id="vast2-ad">
+    <InLine>
+      <AdSystem>Sample Ad Server</AdSystem>
+      <AdTitle>Valid VAST 2 spot</AdTitle>
+      <Impression><![CDATA[https://track.example.com/imp]]></Impression>
+      <Error><![CDATA[https://track.example.com/error]]></Error>
+      <Creatives>
+        <Creative id="c1">
+          <Linear>
+            <Duration>00:00:15</Duration>
+            <TrackingEvents>
+              <Tracking event="start"><![CDATA[https://track.example.com/start]]></Tracking>
+              <Tracking event="firstQuartile"><![CDATA[https://track.example.com/q1]]></Tracking>
+              <Tracking event="midpoint"><![CDATA[https://track.example.com/q2]]></Tracking>
+              <Tracking event="thirdQuartile"><![CDATA[https://track.example.com/q3]]></Tracking>
+              <Tracking event="complete"><![CDATA[https://track.example.com/complete]]></Tracking>
+            </TrackingEvents>
+            <VideoClicks>
+              <ClickThrough><![CDATA[https://advertiser.example.com/landing]]></ClickThrough>
+            </VideoClicks>
+            <MediaFiles>
+              <MediaFile delivery="progressive" type="video/mp4" width="1280" height="720" bitrate="1500">
+                <![CDATA[https://cdn.example.com/vast2.mp4]]>
+              </MediaFile>
+            </MediaFiles>
+          </Linear>
+        </Creative>
+      </Creatives>
+    </InLine>
+  </Ad>
+</VAST>

@@ -1,8 +1,15 @@
 import cors from "cors";
 import express from "express";
 import { checkDatabase } from "./db.js";
+import { inspectAdTag } from "./inspect/inspect.js";
+import { inspectRequestSchema } from "./inspect/schema.js";
+import type { FetchLike } from "./inspect/types.js";
 
-export function createApp() {
+export type AppOptions = {
+  fetchImpl?: FetchLike;
+};
+
+export function createApp(options: AppOptions = {}) {
   const app = express();
   const corsOrigin = process.env.CORS_ORIGIN ?? "http://localhost:3000";
 
@@ -18,6 +25,20 @@ export function createApp() {
       service: "ctv-ad-inspector-api",
       database,
     });
+  });
+
+  app.post("/inspect", async (req, res) => {
+    const parsed = inspectRequestSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        error: "Invalid inspect request",
+        details: parsed.error.issues.map((issue) => issue.message),
+      });
+      return;
+    }
+
+    const result = await inspectAdTag(parsed.data, { fetchImpl: options.fetchImpl });
+    res.json(result);
   });
 
   return app;

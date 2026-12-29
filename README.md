@@ -34,7 +34,7 @@ web/         Next.js UI
 api/         Express API
 analytics/   Python analysis and notebooks
 db/          PostgreSQL init scripts and migrations
-docs/        Playbooks and notes (later milestone)
+docs/        VAST primer and troubleshooting notes
 ```
 
 ## Run locally
@@ -52,6 +52,10 @@ Then open:
 
 - Web: http://localhost:3000
 - API health: http://localhost:4000/health
+- Inspect a tag: `POST http://localhost:4000/inspect`
+
+See [docs/vast-primer.md](docs/vast-primer.md) for VAST, VMAP, wrappers, and
+error codes.
 
 Useful commands:
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="3.0">
+  <Ad id="wrapper-depth">
+    <Wrapper>
+      <AdSystem>Sample Wrapper</AdSystem>
+      <VASTAdTagURI><![CDATA[https://ads.example.com/next.xml]]></VASTAdTagURI>
+      <Impression><![CDATA[https://track.example.com/depth-imp]]></Impression>
+    </Wrapper>
+  </Ad>
+</VAST>
