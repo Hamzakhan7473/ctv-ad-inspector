@@ -20,12 +20,20 @@ export default function Home() {
           The inspector follows wrapper redirects, lists playable media files, and
           writes a short summary a publisher can act on.
         </p>
-        <Link
-          href="/inspect"
-          className="mt-4 inline-flex rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
-        >
-          Open inspector
-        </Link>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link
+            href="/inspect"
+            className="inline-flex rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white"
+          >
+            Open inspector
+          </Link>
+          <Link
+            href="/player"
+            className="inline-flex rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium"
+          >
+            Open player
+          </Link>
+        </div>
       </section>
     </main>
   );

@@ -8,9 +8,20 @@ export type DatabaseStatus = {
   reason?: string;
 };
 
+export type QueryResult<T extends pg.QueryResultRow = pg.QueryResultRow> = {
+  rows: T[];
+};
+
+export type Queryable = {
+  query: <T extends pg.QueryResultRow = pg.QueryResultRow>(
+    text: string,
+    params?: unknown[],
+  ) => Promise<QueryResult<T>>;
+};
+
 let pool: pg.Pool | undefined;
 
-function getPool(): pg.Pool | undefined {
+export function getPool(): pg.Pool | undefined {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     return undefined;

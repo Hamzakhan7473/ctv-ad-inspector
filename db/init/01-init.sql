@@ -1,4 +1,4 @@
--- Schema migrations land in later milestones (player events, analytics views).
+-- Application tables are created by db/migrations when the API starts.
 -- This file only confirms the database is reachable after first boot.
 
 CREATE TABLE IF NOT EXISTS schema_boot (

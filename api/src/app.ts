@@ -1,12 +1,15 @@
 import cors from "cors";
 import express from "express";
-import { checkDatabase } from "./db.js";
+import { checkDatabase, getPool, type Queryable } from "./db.js";
+import { eventsBatchSchema } from "./events/schema.js";
+import { insertAdEvents } from "./events/store.js";
 import { inspectAdTag } from "./inspect/inspect.js";
 import { inspectRequestSchema } from "./inspect/schema.js";
 import type { FetchLike } from "./inspect/types.js";
 
 export type AppOptions = {
   fetchImpl?: FetchLike;
+  db?: Queryable;
 };
 
 export function createApp(options: AppOptions = {}) {
@@ -39,6 +42,26 @@ export function createApp(options: AppOptions = {}) {
 
     const result = await inspectAdTag(parsed.data, { fetchImpl: options.fetchImpl });
     res.json(result);
+  });
+
+  app.post("/events", async (req, res) => {
+    const parsed = eventsBatchSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        error: "Invalid events payload",
+        details: parsed.error.issues.map((issue) => issue.message),
+      });
+      return;
+    }
+
+    const db = options.db ?? getPool();
+    if (!db) {
+      res.status(503).json({ error: "DATABASE_URL is not set" });
+      return;
+    }
+
+    const inserted = await insertAdEvents(db, parsed.data.events);
+    res.status(201).json({ inserted });
   });
 
   return app;

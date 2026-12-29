@@ -22,7 +22,7 @@ This toolkit is meant to make that path visible.
 | Analytics | Python 3.11, pandas, Jupyter |
 | Database | PostgreSQL 16 (Docker Compose) |
 | XML | fast-xml-parser |
-| Player | Video.js + IMA SDK (later milestone) |
+| Player | Video.js + videojs-ima |
 | Tests | Vitest, pytest |
 | CI | GitHub Actions |
 | Lint | ESLint, Prettier, ruff |
@@ -54,6 +54,8 @@ Then open:
 - API health: http://localhost:4000/health
 - Inspect a tag: `POST http://localhost:4000/inspect`
 - Inspector UI: http://localhost:3000/inspect
+- Player test bench: http://localhost:3000/player
+- Event ingest: `POST http://localhost:4000/events`
 
 See [docs/vast-primer.md](docs/vast-primer.md) for VAST, VMAP, wrappers, and
 error codes.

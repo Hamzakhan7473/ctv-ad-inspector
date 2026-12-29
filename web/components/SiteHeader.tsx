@@ -11,6 +11,9 @@ export function SiteHeader() {
           <Link href="/inspect" className="hover:text-zinc-950">
             Inspect
           </Link>
+          <Link href="/player" className="hover:text-zinc-950">
+            Player
+          </Link>
         </nav>
       </div>
     </header>

@@ -75,3 +75,16 @@ the common ones:
 
 Use the hop timeline first: find the last successful XML response, then read
 the findings for that document.
+
+## Player events
+
+The player test bench records these ad lifecycle events:
+
+- **AD_LOADED** — the creative is ready
+- **IMPRESSION** — the ad started showing; this is the billable view in many setups
+- **STARTED** and quartiles — playback progress through 25%, 50%, and 75%
+- **COMPLETE** or **SKIPPED** — how the break ended
+- **AD_ERROR** — the numeric error code and message when the tag fails
+
+A healthy pre-roll usually logs loaded → impression → start → quartiles →
+complete. An empty or broken tag often stops at **AD_ERROR**.
